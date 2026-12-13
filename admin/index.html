@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Painel de chaves | Boneco Lento Pro</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main>
+    <header><span class="brand">BONECO LENTO PRO</span><h1>Painel de chaves</h1><p>Crie acessos por prazo. Cada chave ativa em um único aparelho.</p></header>
+    <section class="card" id="configCard">
+      <h2>Conectar ao Supabase</h2>
+      <label>URL do projeto<input id="projectUrl" type="url" placeholder="https://seu-projeto.supabase.co"></label>
+      <label>Publishable key<input id="publishableKey" type="password" autocomplete="off" placeholder="sb_publishable_…"></label>
+      <button id="saveConfig">Salvar configuração</button>
+      <p class="hint">A chave publicável pode ficar no navegador. Nunca coloque aqui a service role key.</p>
+    </section>
+    <section class="card" id="loginCard" hidden>
+      <h2>Entrar como administrador</h2>
+      <form id="loginForm"><label>E-mail<input id="email" type="email" autocomplete="username" required></label><label>Senha<input id="password" type="password" autocomplete="current-password" required></label><button>Entrar</button></form>
+    </section>
+    <section id="panel" hidden>
+      <div class="toolbar"><h2>Licenças</h2><button class="secondary" id="logout">Sair</button></div>
+      <section class="card"><h2>Gerar uma chave</h2><form id="createForm"><label>Nome da pessoa (opcional)<input id="customerName" maxlength="100" placeholder="Ex.: João"></label><label>Duração em dias<input id="days" type="number" min="1" max="3650" value="30" required></label><button>Gerar chave</button></form><div id="newKey" class="new-key" hidden></div></section>
+      <p id="status" role="status"></p>
+      <div class="table-wrap"><table><thead><tr><th>Pessoa</th><th>Dias</th><th>Ativada</th><th>Expira</th><th>Status</th><th></th></tr></thead><tbody id="licenses"></tbody></table></div>
+    </section>
+    <p class="notice" id="notice" role="status"></p>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+[functions.activate-license]
+verify_jwt = false
+
+[functions.manage-licenses]
+verify_jwt = true

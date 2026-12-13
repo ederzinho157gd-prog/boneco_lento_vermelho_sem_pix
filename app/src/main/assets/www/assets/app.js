@@ -1,4 +1,48 @@
 const $ = (selector) => document.querySelector(selector);
+const licenseConfig = window.BONECO_LICENSE_CONFIG || {};
+const licenseMessages = {
+  invalid_key: 'Essa chave não é válida. Confira o código e tente novamente.',
+  already_used: 'Essa chave já foi ativada em outro aparelho. Peça uma nova chave ao administrador.',
+  expired: 'O prazo dessa chave terminou. Peça uma nova chave ao administrador.',
+  revoked: 'Essa chave foi bloqueada pelo administrador.',
+  service_unavailable: 'Não foi possível validar agora. Confira sua internet e tente de novo.',
+  invalid_request: 'Não foi possível identificar este aparelho. Feche e abra o app novamente.',
+};
+
+function installId() {
+  if (window.BonecoAndroid?.getInstallId) return window.BonecoAndroid.getInstallId();
+  let id = localStorage.getItem('boneco_install_id');
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem('boneco_install_id', id);
+  }
+  return id;
+}
+
+async function validateLicense(key) {
+  if (!licenseConfig.supabaseUrl || !licenseConfig.publishableKey) {
+    return { valid: false, reason: 'service_unavailable' };
+  }
+  try {
+    const response = await fetch(`${licenseConfig.supabaseUrl.replace(/\/$/, '')}/functions/v1/activate-license`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: licenseConfig.publishableKey },
+      body: JSON.stringify({ key, deviceId: installId() }),
+    });
+    return await response.json();
+  } catch {
+    return { valid: false, reason: 'service_unavailable' };
+  }
+}
+
+function showGate(message = '') {
+  $('#licenseGate').hidden = false;
+  $('#bonecoContent').hidden = true;
+  const output = $('#licenseMessage');
+  output.textContent = message;
+  output.className = `license-message${message ? ' error' : ''}`;
+}
+
 function setupBonecoSwitch() {
   const sw = $('#switch');
   if (!sw) return;
@@ -48,4 +92,35 @@ function setupBonecoSwitch() {
   power.addEventListener('pointerup', finishDrag);
   power.addEventListener('pointercancel', finishDrag);
 }
-document.addEventListener('DOMContentLoaded', setupBonecoSwitch);
+
+async function enterApp(key) {
+  const result = await validateLicense(key);
+  if (!result.valid) {
+    const message = licenseMessages[result.reason] || 'Chave não autorizada.';
+    localStorage.removeItem('boneco_license_key');
+    showGate(message);
+    return false;
+  }
+  localStorage.setItem('boneco_license_key', key.trim().toUpperCase());
+  $('#licenseGate').hidden = true;
+  $('#bonecoContent').hidden = false;
+  $('#licenseMessage').textContent = '';
+  setupBonecoSwitch();
+  return true;
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  $('licenseForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = $('licenseSubmit');
+    button.disabled = true;
+    button.textContent = 'VALIDANDO…';
+    await enterApp($('licenseKey').value);
+    button.disabled = false;
+    button.textContent = 'ATIVAR CHAVE';
+  });
+
+  const savedKey = localStorage.getItem('boneco_license_key');
+  if (!savedKey) showGate();
+  else await enterApp(savedKey);
+});
