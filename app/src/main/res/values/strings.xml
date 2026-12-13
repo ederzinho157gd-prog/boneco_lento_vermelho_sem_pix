@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Boneco Lento Vermelho</string>
+    <string name="brand_title_upper">SENSI GENERATOR</string>
+    <string name="brand_subtitle">PRECISION GAMING CALIBRATION</string>
+    <string name="welcome_headline">BEM-VINDO AO SENSI GENERATOR</string>
+    <string name="welcome_description">Calibração avançada de sensibilidade, sugestão de DPI e análise de desempenho para sua melhor gameplay no Free Fire.</string>
+    <string name="select_version_prompt">QUAL VERSÃO DO FREE FIRE VOCÊ UTILIZA?</string>
+    <string name="ff_original_title">Free Fire (Original)</string>
+    <string name="ff_original_desc">Versão clássica leve, otimizada para máxima fluidez e resposta rápida em qualquer aparelho.</string>
+    <string name="ff_max_title">Free Fire MAX</string>
+    <string name="ff_max_desc">Versão com gráficos aprimorados, efeitos detalhados e resposta de mira ajustada.</string>
+    <string name="continue_to_panel">CONTINUAR PARA O PAINEL</string>
+
+    <string name="nav_home">INÍCIO</string>
+    <string name="nav_generate">GERAR SENSI</string>
+    <string name="nav_history">HISTÓRICO</string>
+    <string name="nav_optimize">OTIMIZAR</string>
+    <string name="nav_settings">CONFIGURAÇÕES</string>
+
+    <string name="btn_generate_sensi">GERAR SENSIBILIDADE</string>
+    <string name="btn_optimize_phone">OTIMIZAR CELULAR</string>
+    <string name="generating_title">GERANDO SENSIBILIDADE...</string>
+    <string name="generating_done">SENSIBILIDADE GERADA COM SUCESSO!</string>
+    <string name="optimizing_done">OTIMIZAÇÃO CONCLUÍDA!</string>
+    <string name="developer_animation_rec">PARA DEIXAR SEU CELULAR MAIS FLUIDO, RECOMENDAMOS DIMINUIR AS ANIMAÇÕES DO ANDROID PARA 0,5x.</string>
+</resources>

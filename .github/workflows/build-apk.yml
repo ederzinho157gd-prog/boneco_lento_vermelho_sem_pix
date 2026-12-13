@@ -1,0 +1,40 @@
+name: Build and publish APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Prepare Gradle wrapper and signing key
+        run: |
+          chmod +x gradlew
+          keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Android Debug,O=Android,C=US'
+      - name: Build APK
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Prepare release asset
+        run: cp app/build/outputs/apk/debug/app-debug.apk boneco-lento-vermelho.apk
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Boneco Lento Vermelho build ${{ github.run_number }}
+          make_latest: true
+          files: boneco-lento-vermelho.apk
